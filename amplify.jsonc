@@ -2,7 +2,22 @@
   "name": "5_layer_app_with_amplify",
   "env": {
     "production": {},
-    "preview": {}
+    "preview": {
+      "backend": {
+        // An env auth block replaces the defaults whole, so it repeats
+        // appName and emailAndPassword from the root block below.
+        "auth": {
+          "appName": "5_layer_app_with_amplify",
+          "emailAndPassword": {
+            "enabled": true
+          },
+          // `npm run dev` on the laptop talks to the preview backend.
+          // The preview site's own URLs are trusted automatically.
+          // Production gets no localhost.
+          "trustedOrigins": ["http://localhost:5173"]
+        }
+      }
+    }
   },
   "deploy": {
     "install": "npm ci",
