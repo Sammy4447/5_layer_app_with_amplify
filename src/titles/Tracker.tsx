@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Poster } from './Poster'
 import { useWatchlist, type Entry, type Title } from './useWatchlist'
 
 type Order = 'release' | 'timeline'
@@ -173,13 +174,18 @@ function NextUp({
     )
   }
   return (
-    <div className="card next-up">
-      <span className="eyebrow">Next up · {order === 'timeline' ? 'timeline' : 'release'} order</span>
-      <strong>{title.name}</strong>
-      <span className="muted small">{describe(title)}</span>
-      <button type="button" disabled={busy} onClick={() => onWatched(title.id)}>
-        Mark watched
-      </button>
+    <div className="card next-up with-poster">
+      <Poster path={title.tmdb_poster_path} name={title.name} size="large" />
+      <div className="next-up-text">
+        <span className="eyebrow">
+          Next up · {order === 'timeline' ? 'timeline' : 'release'} order
+        </span>
+        <strong>{title.name}</strong>
+        <span className="muted small">{describe(title)}</span>
+        <button type="button" disabled={busy} onClick={() => onWatched(title.id)}>
+          Mark watched
+        </button>
+      </div>
     </div>
   )
 }
@@ -208,6 +214,7 @@ function TitleRow({
         disabled={busy}
         onChange={(e) => onWatched(e.target.checked)}
       />
+      <Poster path={title.tmdb_poster_path} name={title.name} size="small" />
       <label htmlFor={checkboxId} className="title-text">
         <span className="title-name">{title.name}</span>
         <span className="muted small">{describe(title)}</span>

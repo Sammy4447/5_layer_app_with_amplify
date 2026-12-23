@@ -21,6 +21,14 @@ const MESSAGES: Record<string, string> = {
   INVALID_ORIGIN:
     'Backend is site ko trust nahi karta (trustedOrigins). Deploy ke baad dobara try kar.',
   signup_disabled: 'Abhi naye signups band hain.',
+  INVALID_TOKEN: 'Ye link expire ho gaya ya pehle use ho chuka hai. Naya link mangwa.',
+  INVALID_CALLBACK_URL: 'Is site ka URL backend ke trustedOrigins mein nahi hai.',
+  INVALID_REDIRECT_URL: 'Is site ka URL backend ke trustedOrigins mein nahi hai.',
+}
+
+/** Sign-in refused because the address is not verified yet. */
+export function isEmailNotVerified(error: AuthError | null | undefined) {
+  return error?.code === 'EMAIL_NOT_VERIFIED' || error?.code === 'email_not_confirmed'
 }
 
 export function authErrorMessage(error: AuthError | null | undefined): string {

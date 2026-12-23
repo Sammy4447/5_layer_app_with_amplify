@@ -314,3 +314,68 @@ label.inline input[type='checkbox'] {
 .title .rating {
   flex: none;
 }
+
+/* ---- Auth extras ---- */
+.notice {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  background: rgba(80, 200, 120, 0.12);
+  border: 1px solid rgba(80, 200, 120, 0.45);
+  color: #9be7b4;
+  font-size: 0.9rem;
+}
+
+.card p {
+  margin: 0;
+}
+
+button.link.forgot {
+  align-self: flex-end;
+  margin-top: -0.5rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* ---- Posters ---- */
+.poster {
+  flex: none;
+  display: block;
+  border-radius: 6px;
+  object-fit: cover;
+  background: var(--border);
+}
+
+.poster.placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+}
+
+.poster.large.placeholder {
+  font-size: 2rem;
+}
+
+.next-up.with-poster {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.next-up-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.title.watched .poster {
+  opacity: 0.55;
+}
+
+footer a {
+  color: var(--muted);
+}
