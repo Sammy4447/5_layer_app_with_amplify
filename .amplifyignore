@@ -1,0 +1,4 @@
+# Never upload local-only secrets or local stack config
+.secrets/
+amplify.local.json
+.env*
