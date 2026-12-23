@@ -1,32 +1,26 @@
-# React + TypeScript + Vite
+# MCU Tracker (5_layer_app_with_amplify)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A practice full-stack app built on the new AWS Amplify (Gen 3). Users sign up, mark the Marvel Cinematic Universe movies and series they have watched, rate them, and track their progress in release order or timeline order.
 
-Currently, two official plugins are available:
+## Deployed environments
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Environment | URL | Purpose |
+|---|---|---|
+| Production | https://5-layer-app-with-amplify.amplify.app/ | The live app |
+| Staging (preview) | https://preview-dnkx--5-layer-app-with-amplify.amplify.app/ | Testing before a production release |
 
-## React Compiler
+Each environment has its own database and its own user accounts. An account created on staging does not exist in production.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack
 
-## Expanding the Oxlint configuration
+| Layer | Technology |
+|---|---|
+| Frontend | React, TypeScript, Vite |
+| Hosting | AWS Amplify hosting |
+| Auth | Amplify managed auth (email and password, email verification, password reset) |
+| Data API | Amplify Data API, generated from the database schema |
+| Database | Amplify managed PostgreSQL, with row level security |
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+The database schema and seed data are in [`migrations/`](migrations/). The app and auth configuration is in [`amplify.jsonc`](amplify.jsonc).
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Fan project for practice. Not affiliated with Marvel or Disney.
